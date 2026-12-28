@@ -1,4 +1,4 @@
-data/
-pipeline/
-requirements/
-.venv/
+/data/
+/pipeline/
+/requirements/
+/.venv/
