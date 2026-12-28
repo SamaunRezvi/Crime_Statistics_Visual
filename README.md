@@ -1,0 +1,60 @@
+# The month the case books went quiet
+
+An analysis of every monthly crime table published by Bangladesh Police from January 2021 to November 2026: 71 months, 17 police units, 15 crime types and 1,137,684 registered cases.
+
+Live site: https://crime-statistics-visual.vercel.app
+
+## What the data shows
+
+- **August 2024 lost half its cases.** 8,833 were registered, against about 17,405 expected from the earlier pattern. From July to December 2024 the shortfall is about 17,700, most of it narcotics cases.
+- **Robbery and kidnapping stayed on a higher level.** Robbery has averaged 5.1 cases a day since October 2024, kidnapping 2.8 a day since September 2024.
+- **The murder count needs care.** Footnotes under the scans say that 158 cases in August 2024 and 633 in February to September 2025 were older incidents. The published 9 percent fall in 2026 is not evidence of fewer murders.
+- **The rise in 2026 is a rise in drug cases.** Narcotics grew by 18,471 cases. All other categories together went slightly down.
+
+Registered cases are not the same as crimes committed. The site lists the other limits.
+
+## Files
+
+| Path | Content |
+| --- | --- |
+| `public/data/crime_statistics_merged.xlsx` | Workbook: merged data, national totals, long format, murder footnotes, sources |
+| `public/data/crime_statistics_merged.csv` | One row per unit and month, tagged like `30 Jun 2025` |
+| `public/data/crime_statistics_long.csv` | One row per unit, month and crime type |
+| `public/report.pdf` | The story as a printable report |
+| `data/raw/` | The original scans and `sources.csv` with their addresses |
+| `data/manual_checks.csv`, `data/ocr_repairs.csv` | Every figure that was corrected, and how |
+| `pipeline/` | Download, reading, merging, analysis and checks |
+| `src/`, `index.html` | The website (Vite, TypeScript, ECharts) |
+
+## Run the site
+
+```
+npm install
+npm run dev
+```
+
+`npm run build` writes the static site to `dist/`. On Vercel, import the repository and keep the defaults: `vercel.json` holds the settings and no environment variables are needed.
+
+## Rebuild the data
+
+Python 3.12 or newer.
+
+```
+python -m venv .venv
+.venv/Scripts/python -m pip install -r pipeline/requirements.txt
+.venv/Scripts/python pipeline/download.py
+.venv/Scripts/python pipeline/extract.py
+.venv/Scripts/python pipeline/merge.py
+.venv/Scripts/python pipeline/analyse.py
+.venv/Scripts/python pipeline/check_story.py
+```
+
+On Linux and macOS use `.venv/bin/python`. `extract.py` stops with an error if any table does not add up to its printed totals. `check_story.py` recomputes the numbers quoted on the page.
+
+## Methods
+
+Robust seasonal-trend decomposition, exact change point search, log-linear counterfactual with simulated ranges, Mann-Kendall trend tests with autocorrelation and multiple testing corrections, outlier scores per unit and crime, principal components with k-means, and six month forecasts chosen by a rolling origin test between five models, including ridge regression and gradient boosted trees.
+
+## Sources and licences
+
+Data: Bangladesh Police, https://www.police.gov.bd/en/january_2020. Fonts: Tinos and Noto Serif Bengali under the SIL Open Font License, texts in `public/fonts/`.
