@@ -10,6 +10,7 @@
 [![Findings](https://img.shields.io/badge/Findings-10233F?style=for-the-badge)](#what-the-data-shows)
 [![Run the site](https://img.shields.io/badge/Run_the_site-10233F?style=for-the-badge)](#run-the-site)
 [![Methods](https://img.shields.io/badge/Methods-10233F?style=for-the-badge)](#methods)
+[![Licence](https://img.shields.io/badge/Licence-MIT-10233F?style=for-the-badge)](LICENSE)
 
 **71 MONTHS** · **17 POLICE UNITS** · **15 CRIME TYPES** · **1,137,684 CASES** · **EVERY TABLE CHECKED AGAINST ITS PRINTED TOTALS**
 
@@ -79,5 +80,7 @@ On Linux and macOS use `.venv/bin/python`. `extract.py` stops with an error if a
 Robust seasonal-trend decomposition, exact change point search, log-linear counterfactual with simulated ranges, Mann-Kendall trend tests with autocorrelation and multiple testing corrections, outlier scores per unit and crime, principal components with k-means, and six month forecasts chosen by a rolling origin test between five models, including ridge regression and gradient boosted trees.
 
 ## Sources and licences
+
+The code is released under the MIT licence, see [LICENSE](LICENSE). It does not cover the data, the original scans or the fonts, which keep their own terms.
 
 Data: Bangladesh Police, https://www.police.gov.bd/en/january_2020. Fonts: Tinos and Noto Serif Bengali under the SIL Open Font License, texts in `public/fonts/`.

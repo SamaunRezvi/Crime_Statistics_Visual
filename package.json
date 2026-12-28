@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Bangladesh Police crime statistics, January 2021 to November 2026: merged data, analysis and an interactive story.",
   "author": "Samaun Rezvi",
+  "license": "MIT",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
